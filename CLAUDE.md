@@ -2,6 +2,70 @@
 
 These rules apply to every video made in this project.
 
+## START HERE - HANDOFF FOR A NEW CLAUDE (Dec 2026, newest - wins over everything below)
+You are taking over the YouTube channel **Notyet Films** from an earlier Claude session. The owner
+(GitHub `sheraz1212`) writes in Roman Urdu; answer in short Roman Urdu, on-screen text stays English.
+Read this block, then section 0, then the rest. Everything needed is in this repo.
+
+### Where things are
+- `studio/` = the film engine (canvas 2D + Playwright + ffmpeg). Read `studio/HOW-IT-WORKS.md`,
+  `studio/SOUND-RECIPE.txt`, `studio/NARRATION.md`.
+- `studio/src/<story>/` = every film (base.js + clipN.js). **LATEST = `after-her/`** - use it as the
+  template now (its base.js has every place/prop ever made PLUS the new colour places). Audio scripts:
+  `studio/audio/after_her_sfx.py`, `after_her_music.py`, `after_her_narration.py`.
+- `src/*Thumb.tsx` + `src/Root.tsx` = Remotion thumbnails (latest `HerThumb.tsx`).
+- `stories/glass-room/outline.md` = an older outline, never built.
+- Videos, music .wav files, thumbnails PNG and node_modules are NOT in git (rebuild / ask the owner).
+- New container: install tools from `RESTORE.txt` (ffmpeg, fluidsynth + FluidR3_GM, espeak-ng,
+  python mido numpy scipy pillow requests, Playwright preinstalled, `npm install` for thumbnails).
+
+### Films already made (never repeat these topics / twists)
+next-step "One Card at a Time" (exam stress, card = one small task) + Short; yes-man Short (people
+pleasing, backpack gets heavier); red-string (overthinking, threads + split screens - owner called it
+"fazool"); last-word (ego/arguments, brick walls - "fazool"); rebuilding (self-worth, cracks -> the
+demon framing bug); after-her (breakup / moving on - FIRST colour + narration film); older: all-in
+(gambling), excuses (procrastination), life-posted (fake life online), light-inside, little-shadow
+(brother copies a habit), one-word, short-fuse (anger), tomorrow-wall, volume-up (headphones/grandpa).
+Owner likes REAL everyday stories (his room, phone, family) - not concept metaphors.
+
+### NEWEST DIRECTION (after-her, Nov-Dec 2026) - why: views were low with the all-black look
+1. **COLOUR THEME** replaces the near-black look: filled colourful places (dusk/sunset skies, warm
+   rooms, gym, court, cafe, rain) - see `cRoom/cGym/cCourt/cCafe/cRain` at the end of
+   `after-her/base.js`. Still moody, light from lamps/windows. HUD gets a dark pill so it reads on
+   light backgrounds. A memory/ghost of a person = the normal grey character (`memoryHer`), NOT a
+   coloured blur (owner disliked the pink blur).
+2. **NARRATION** (new): the bottom captions are now the narrator's lines, read by a real voice.
+   - Provider: ElevenLabsOfficial API (`https://elevenlabsofficial.com/v1/...`, a third-party
+     service, NOT elevenlabs.io). Client `studio/audio/elevenlabsofficial.py`, per-film script
+     `studio/audio/<story>_narration.py` (copy `after_her_narration.py`, change LINES/DUR).
+   - Owner's narrator voice: `EL:EkK5I93UQWFDigLMpZcX`, engine `elpro`, speed 0.95. Keep the id exactly.
+   - The API key is NEVER in code/git/chat. In a Claude cloud session it is a Network secret
+     (host elevenlabsofficial.com, Authorization Bearer); run scripts with
+     `ELEVENLABSOFFICIAL_API_KEY=proxy-injected`. If it is missing, ask the owner to add it in the
+     environment settings (never to paste it in chat). The network must also allow the audio host
+     `pub-68fe697698b848b18e85765e592e2d0c.r2.dev`.
+   - Each caption line = one TTS call, cached in `studio/out/narration/<story>/`, placed at its caption
+     time; lines must finish before the next caption (the script reports OVER). Narration lines:
+     third person, short, plain (2-12 words), one per shot. Characters' own words stay head text.
+   - Cost ~1 credit per character (After Her = 951). Run `--dry-run` first (free).
+   - New deliverable per long film: `<story>-NARRATION.m4a` (same length as the video incl. outro).
+     So a long film is now 4 files: VIDEO-SFX.mp4, MUSIC.m4a, NARRATION.m4a, thumbnail.png
+     (+ the package in chat). Owner mixes them in CapCut.
+3. After Her itself: 152 s film + 7 s outro = 159.06 s; all 4 files were delivered. Its accent is
+   rose `#FF7A9A`. Not yet done: an After Her Short (offer it).
+
+### Things that went wrong before (do not repeat)
+- Pakistani/Indian names (Bilal, Ayesha) -> owner angry. Hero has no name; others by role.
+- Demon head cut off at the top in Rebuilding -> owner had to upload it anyway. Check framing in stills.
+- Stacked split screens cut heads. Montage too long (keep ~15 s). The ACC colour replace once failed
+  silently (Last Word stayed red) -> always `grep -n "^const ACC" base.js`.
+- Asking the owner for tips instead of doing it: he wants the finished thing ("tips na do, bnao").
+- Free espeak voice is robotic - fine for the demon whisper only, never for narration.
+
+### Git
+The repo `sheraz1212/claude` is PUBLIC. Commit code only (see 0.8 Git), never keys, videos, music
+wavs, thumbnails or node_modules. Many paths are in `.git/info/exclude` -> use `git add -f`.
+
 ## 0. READ THIS FIRST - EVERYTHING WE LEARNED (updated Nov 2026, overrides older lines below)
 This section is the owner's latest decisions. If anything further down disagrees, THIS section wins.
 
@@ -88,7 +152,7 @@ This section is the owner's latest decisions. If anything further down disagrees
   block, tags in a code block, chapters in a code block, pinned comment question, and for a long
   video a suggestion for the Short.
 - Deliverables live in `/home/user/claude/` and must stay out of git: add their name pattern to
-  `.git/info/exclude`. Only CLAUDE.md is ever committed/pushed. Delete intermediate clip mp4s.
+  `.git/info/exclude`. Only CODE is committed (see 0.8 Git) - never deliverables. Delete intermediate clip mp4s.
 - Thumbnails: Remotion components in `src/*Thumb.tsx` (import Defs, ShockedHero, Title, YEL from
   `./PocketThumb`), register in `src/Root.tsx`, render with
   `./node_modules/.bin/remotion still <Id> <file>.png`. Only the hero, one glowing prop, 1-3 huge
@@ -96,7 +160,7 @@ This section is the owner's latest decisions. If anything further down disagrees
   Different composition per video (e.g. hero with an open book, bloodshot eyes).
 
 ### 0.8 How a film is built (technical recipe that works)
-- Start from the LATEST story folder as template: `cp studio/src/rebuilding/base.js` (it
+- Start from the LATEST story folder as template: `cp studio/src/after-her/base.js` (it
   contains every place and prop made so far), strip its header comment, set the new
   accent on the `const ACC = ...` line (CHECK it really changed: `grep -n "^const ACC" base.js`).
   Add new places/props at the end of base.js.
@@ -106,10 +170,10 @@ This section is the owner's latest decisions. If anything further down disagrees
 - Check stills (times are CLIP-LOCAL seconds):
   `cd studio && NODE_PATH=$(npm root -g) node render.js <story>/clip1 --stills <dir> 2,5.5,9`
   then make a contact sheet (PIL) and LOOK at it. Check framing (0.4), arms, overlaps.
-- SFX: `studio/audio/<story>_sfx.py` - copy the latest one (e.g. `rebuilding_sfx.py`): it builds new
+- SFX: `studio/audio/<story>_sfx.py` - copy the latest one (e.g. `after_her_sfx.py`): it builds new
   sounds, whispers (`whisper(text)`), reads events with `node render.js <story>/clipN --events`,
   mixes `out/parts/<x>_sfx.wav`. Unknown names load from `public/sfx/<name>.wav`.
-- Music: `studio/audio/<story>_music.py` - copy the latest (`rebuilding_music.py`): PROG list,
+- Music: `studio/audio/<story>_music.py` - copy the latest (`after_her_music.py`): PROG list,
   pad CC11 curves, pedal piano, violin, one musical idea, writes `public/music/<name>.wav`.
 - Render: 3 clips in parallel in the background, then the rest:
   `NODE_PATH=$(npm root -g) node render.js <story>/clipN out/parts/xN.mp4`.
@@ -161,7 +225,7 @@ This section is the owner's latest decisions. If anything further down disagrees
 - Before any full render: 6-9 check stills per clip, LOOK at them, fix, check again.
 - After joining: verify with `ffmpeg -v error -i file.mp4 -f null -` (must print nothing).
 - Captions get a dark stroke so they stay readable over a cream body.
-- START EVERY NEW STORY FROM THE LATEST STORY AS TEMPLATE (see 0.8): copy `studio/src/rebuilding/base.js`
+- START EVERY NEW STORY FROM THE LATEST STORY AS TEMPLATE (see 0.8): copy `studio/src/after-her/base.js`
   and the latest `studio/audio/*_sfx.py` / `*_music.py`, then change places, shots, sounds and notes.
   Keep Fable's look numbers.
 

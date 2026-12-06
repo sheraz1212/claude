@@ -1,6 +1,10 @@
 NOTYET FILMS - STUDIO BACKUP (code + fonts + sound library; no videos, no music files)
 
 HOW TO USE IN A NEW CLAUDE SESSION
+EASIEST (Dec 2026): give the new Claude access to the GitHub repo sheraz1212/claude - everything
+below is already in it. Say: "clone it into /home/user/claude and read CLAUDE.md (START HERE first)".
+The 3 zips below are only a fallback.
+
 The backup is 3 zips (each under 30 MB): notyet-backup-1-code.zip, notyet-backup-2-sounds.zip,
 notyet-backup-3-sounds.zip.
 1. Upload all 3 zips to the new session and say: "unzip all 3 into /home/user/claude and read CLAUDE.md".
@@ -8,7 +12,7 @@ notyet-backup-3-sounds.zip.
    the 2 sound zips fill studio/public/sfx).
 3. System tools needed (most cloud containers already have them):
      apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm espeak-ng
-     pip install mido numpy scipy pillow
+     pip install mido numpy scipy pillow requests
      Playwright + Chromium (preinstalled in Claude cloud; render.js uses require('playwright'))
      FluidR3 soundfont at /usr/share/sounds/sf2/FluidR3_GM.sf2
 4. Thumbnails (Remotion): in /home/user/claude run  npm install  once.
@@ -19,9 +23,10 @@ notyet-backup-3-sounds.zip.
 WHAT IS INSIDE
 - CLAUDE.md                     all channel rules + section 0 (everything learned)
 - studio/src/common/lib.js      the hero rig, demon, captions, camera, film look
-- studio/src/<story>/           every film (base.js + clipN.js); latest = rebuilding/
+- studio/src/<story>/           every film (base.js + clipN.js); latest = after-her/ (colour theme)
 - studio/src/<story>-shorts/    the Shorts re-edits
-- studio/audio/                 SFX + music scripts per film (latest = rebuilding_*.py)
+- studio/audio/                 SFX + music + narration scripts per film (latest = after_her_*.py);
+                                elevenlabsofficial.py = narration TTS client (key = network secret, see studio/NARRATION.md)
 - studio/render.js, HOW-IT-WORKS.md, SOUND-RECIPE.txt
 - studio/public/fonts, studio/public/sfx   fonts and the generated sound library
 - src/*Thumb.tsx, src/Root.tsx, package.json ...   Remotion thumbnails
