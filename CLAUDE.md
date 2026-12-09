@@ -10,8 +10,8 @@ Read this block, then section 0, then the rest. Everything needed is in this rep
 ### Where things are
 - `studio/` = the film engine (canvas 2D + Playwright + ffmpeg). Read `studio/HOW-IT-WORKS.md`,
   `studio/SOUND-RECIPE.txt`, `studio/NARRATION.md`.
-- `studio/src/<story>/` = every film (base.js + clipN.js). **LATEST = `after-her/`** - use it as the
-  template now (its base.js has every place/prop ever made PLUS the new colour places). Audio scripts:
+- `studio/src/<story>/` = every film (base.js + clipN.js). **LATEST BASE = `bracelet-shorts/base.js`** (all places/props incl. door, rain, cafe outside, bracelet). Latest long film = `after-her/`
+  (first colour film). Audio scripts:
   `studio/audio/after_her_sfx.py`, `after_her_music.py`, `after_her_narration.py`.
 - `src/*Thumb.tsx` + `src/Root.tsx` = Remotion thumbnails (latest `HerThumb.tsx`).
 - `stories/glass-room/outline.md` = an older outline, never built.
@@ -53,6 +53,23 @@ Owner likes REAL everyday stories (his room, phone, family) - not concept metaph
      (+ the package in chat). Owner mixes them in CapCut.
 3. After Her itself: 152 s film + 7 s outro = 159.06 s; all 4 files were delivered. Its accent is
    rose `#FF7A9A`. Not yet done: an After Her Short (offer it).
+
+### NEWEST (Dec 2026) - SHORTS AS COMPLETE STORIES + CHARACTER VOICES (wins over "no spoken words" below)
+- Long films are PAUSED (low views). Now we make standalone Shorts: vertical 1080x1920, ~60 s, a COMPLETE story
+  (not a teaser). Folder `studio/src/<story>-shorts/` (the name makes render.js go portrait), `base.js` = copy of
+  the latest base, `short1.js` = the shots (defineClip, like a film clip). Deliver ONE file `<story>-short-FINAL.mp4`
+  (video + SFX + voices + music at -10 dB) + the package in chat. Done: `delivery-guy-shorts` (narrator only),
+  `bracelet-shorts` (girlfriend + best friend betray him; he takes his bracelet back off her wrist and leaves).
+- CHARACTERS NOW SPEAK (owner's decision for The Bracelet). Few short lines (2-7 words), each = the character's
+  voice + the same words as head text (`headTextP`, 52-60 px in vertical). Mouths move: `face.talk` (0..1) in
+  `person()`; the voices script writes `src/<story>-shorts/talk.js` (per-frame loudness per speaker), loaded in
+  short1.js via `window.WAIT`. Script: `studio/audio/bracelet_voices.py` (narrator + characters, one track).
+- VOICES = CARTOON-LIKE, not realistic drama ("doodles ki awaz patli hoti hai"), but never small-child voices for
+  adult/romance roles. Chosen: GF = Emma `EL:pPdl9cQBQq4p6mRkZy2Z`, best friend = Valf `EL:loY1uopAz31XyhAEhNSa`,
+  hero = Jerry `EL:XA2bIQ92TabjGbpO2xRr` (all engine elpro, speed 1.0). Narrator stays the owner's voice.
+  Before a new cast, send the owner a sample file (6 voices, beeps between) and let him pick.
+- NARRATOR SPARINGLY: only at the key points (~4-5 lines per Short + the lesson card) - "sabaq ki trha pori video
+  na chlao". The bottom caption appears ONLY when the narrator speaks (`captionP` wraps long lines in vertical).
 
 ### Things that went wrong before (do not repeat)
 - Pakistani/Indian names (Bilal, Ayesha) -> owner angry. Hero has no name; others by role.

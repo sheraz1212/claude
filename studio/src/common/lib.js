@@ -214,12 +214,14 @@ function person(g, p) {
         const inY = cy - 14 - sad * 6, outY = cy - 14 + sad * 4;
         g.beginPath(); g.moveTo(ex - sg * 9, inY); g.quadraticCurveTo(ex, (inY + outY) / 2 - 2.5 + sad * 1.5, ex + sg * 9, outY); g.stroke();
       }
-      g.beginPath(); g.moveTo(cx - 8, cy + 21); g.quadraticCurveTo(cx, cy + 21 + sm * 8, cx + 8, cy + 21); g.stroke();
+      if (f.talk > 0.05) { g.beginPath(); g.ellipse(cx, cy + 23, 7.5, 1.6 + 7 * f.talk, 0, 0, 7); g.fillStyle = '#5a2228'; g.fill(); g.stroke(); g.fillStyle = p.faceCol || ln; }   // talking: an open mouth
+      else { g.beginPath(); g.moveTo(cx - 8, cy + 21); g.quadraticCurveTo(cx, cy + 21 + sm * 8, cx + 8, cy + 21); g.stroke(); }
     } else {
       const cx = head[0] + d * 28, cy = head[1] + 2 + look[1] * 9;
       g.beginPath(); g.ellipse(cx, cy, 4.4, Math.max(0.9, 4.8 * (1 - bl)), 0, 0, 7); g.fill();
       g.beginPath(); g.moveTo(cx - d * 9, cy - 14 + sad * 4); g.quadraticCurveTo(cx, cy - 18, cx + d * 9, cy - 14 - sad * 5); g.stroke();
-      g.beginPath(); g.moveTo(cx + d * 4, cy + 22); g.quadraticCurveTo(cx + d * 10, cy + 22 + sm * 7, cx + d * 16, cy + 19); g.stroke();
+      if (f.talk > 0.05) { g.beginPath(); g.ellipse(cx + d * 10, cy + 23, 6, 1.5 + 6 * f.talk, 0, 0, 7); g.fillStyle = '#5a2228'; g.fill(); g.stroke(); g.fillStyle = p.faceCol || ln; }
+      else { g.beginPath(); g.moveTo(cx + d * 4, cy + 22); g.quadraticCurveTo(cx + d * 10, cy + 22 + sm * 7, cx + d * 16, cy + 19); g.stroke(); }
     }
   }
 
