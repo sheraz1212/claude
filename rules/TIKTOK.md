@@ -1,6 +1,6 @@
 # TikTok rules
 
-STATUS: reference breakdown done (Dec 2026). Our own format is NOT approved yet. Do not fill gaps with YouTube rules;
+STATUS: reference breakdown done, first 3 videos made for his review (Dec 2026). Do not fill gaps with YouTube rules;
 ask him.
 
 ## Decided by the owner
@@ -34,10 +34,30 @@ studied, so this shows what they share, not what made other videos fail.
   -14 LUFS. Mood of the music, voice character and sound effects: NOT known, ask the owner.
 - **Ending:** last comforting line, figures fade to black. The first frame is also nearly black, so it loops softly.
 
-## Our TikTok format (to decide with the owner after the breakdown)
-- Proposed, waiting for his OK: same structure, but our own drawn figures, name, scripts, scenes and music.
-- Check every psychology claim. Say "often / can / for some people"; never diagnose the viewer, never call a normal
-  habit an illness for a stronger hook.
+## Our TikTok format (owner's orders, Dec 2026)
+- **Characters:** slim one-colour pictogram people like the reference look. NOT our old doodle (too fat, does not suit).
+- **Size:** 9:16, 1080x1920. Keep the action between y 560 and 1400 and away from the right edge, where TikTok puts
+  its buttons and caption.
+- **Length:** minimum 60 s; 62-65 s is right. Stop when the idea is finished.
+- **Never lazy.** Retention falls in the first 5-10 s: action and words from frame 0, a new picture about every 2-3 s,
+  every line carries meaning, exact and punchy sentences, no filler. The last line must hit.
+- Topics: everyday feelings people do not understand about themselves. He lets us choose; he reviews, then changes.
+- Our own drawings, scripts, scenes and music. Check every psychology claim. Say "often / can / some people"; never
+  diagnose the viewer or call a normal habit an illness for a stronger hook.
 
-## Videos made
-- none yet
+## How it is built (folder `studio/tiktok/`, separate from the YouTube engine)
+- `scripts/<name>.txt` one line = one breath -> `voice.py <name>` (voice + time of every word in `data/<name>.js`).
+- `kit.js` people, poses, faces, symbols, words; `videos/<name>.js` the scenes, tied to spoken phrases:
+  `F(phrase, draw)` front, `B(phrase, draw)` dim back layer (`null` clears it), `TOP`, `X(phrase, sound, volume)`.
+  A phrase is matched at its FIRST place in the script: use enough words to be unique.
+- `sheet.sh <name> <dir>` = contact sheet of every scene: always look at it. `render.js <name> out.mp4`, then
+  `audio.py <name> in.mp4 out.mp4` (music + effects + voice, about -14 LUFS).
+- Voice: Kokoro `af_heart`, open source and free. Model files (kokoro-v1.0.onnx, voices-v1.0.bin) come from the GitHub
+  release `model-files-v1.0` of thewh1teagle/kokoro-onnx into /root/kokoro as kokoro.onnx and voices.bin;
+  `pip install kokoro-onnx pocketsphinx`. The ElevenLabsOfficial API answers only on its paid plans (it was Free then).
+- Fonts in `studio/tiktok/fonts`: Outfit, Caveat Brush (SIL Open Font License).
+
+## Videos made (waiting for his review)
+- `sorry` (amber) why some people say sorry when you bump into them
+- `laugh` (cyan) why some people laugh at the worst moment
+- `night` (coral) why the brain replays embarrassing moments at bedtime

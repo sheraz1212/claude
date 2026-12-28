@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-latin-600-normal.woff2)}
+@font-face{font-family:Hand;src:url(fonts/caveat-brush-latin-400-normal.woff2)}
+body{margin:0;background:#000}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const n=new URLSearchParams(location.search).get('v');
+const load=s=>new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)});
+(async()=>{await document.fonts.load('600 70px Outfit');await document.fonts.load('70px Hand');
+await load('kit.js');await load('data/'+n+'.js');await load('videos/'+n+'.js');window.READY=true})();
+</script>
