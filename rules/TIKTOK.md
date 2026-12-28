@@ -1,8 +1,12 @@
 # TikTok rules
 
 STATUS (28 Dec 2026): format APPROVED. He watched the first 3 videos and called them great fun, narration good.
-**Waiting for:** the final channel name. He checks on TikTok which one is free and then tells us. Do NOT put any name on
-the videos or re-render before that. Do not fill gaps with YouTube rules; ask him.
+Do not fill gaps with YouTube rules; ask him.
+
+## The channel (final, chosen by the owner)
+- Name **Inner Static**, username `innerstatic.psychology`. "Inner Static" = the noise inside your head.
+- Suggested bio: "Why you feel what you feel. / Psychology in 60 seconds". Three profile pictures were made for him
+  (scribble head, static-lines head, signal head); his choice is not told yet.
 
 ## A new video, step by step
 1. Pick a topic in the format below that is not under "Videos made" (he lets us choose, unless he names one).
@@ -48,8 +52,8 @@ studied, so this shows what they share, not what made other videos fail.
 - **Characters:** slim one-colour pictogram people like the reference look. NOT our old doodle (too fat, does not suit).
 - **Size:** 9:16, 1080x1920. Keep the action between y 560 and 1400 and away from the right edge, where TikTok puts
   its buttons and caption.
-- **Channel name on the video:** small, under the floor line at the left, exactly as "Notyet Films" sits in the first 3
-  videos (he likes it). He is choosing the final name; when he gives it, change only the text in `kit.js` and re-render.
+- **Channel name on the video:** "Inner Static", small, under the floor line at the left (set in `kit.js`). He likes
+  this place and size; keep it in every video.
 - **Length:** minimum 60 s; 62-65 s is right. Stop when the idea is finished.
 - **Never lazy.** Retention falls in the first 5-10 s: action and words from frame 0, a new picture about every 2-3 s,
   every line carries meaning, exact and punchy sentences, no filler. The last line must hit.
@@ -76,7 +80,7 @@ studied, so this shows what they share, not what made other videos fail.
   `pip install kokoro-onnx pocketsphinx`. The ElevenLabsOfficial API answers only on its paid plans (it was Free then).
 - Fonts in `studio/tiktok/fonts`: Outfit, Caveat Brush (SIL Open Font License).
 
-## Videos made (he liked all three; "Notyet Films" on them changes to the new name, about 62-63 s each)
+## Videos made (he liked all three; name on them: Inner Static, about 62-63 s each)
 - `sorry` (amber) why some people say sorry when you bump into them
 - `laugh` (cyan) why some people laugh at the worst moment
 - `night` (coral) why the brain replays embarrassing moments at bedtime
