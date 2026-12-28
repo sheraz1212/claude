@@ -38,6 +38,8 @@ studied, so this shows what they share, not what made other videos fail.
 - **Characters:** slim one-colour pictogram people like the reference look. NOT our old doodle (too fat, does not suit).
 - **Size:** 9:16, 1080x1920. Keep the action between y 560 and 1400 and away from the right edge, where TikTok puts
   its buttons and caption.
+- **Channel name on the video:** small, under the floor line at the left, exactly as "Notyet Films" sits in the first 3
+  videos (he likes it). He is choosing the final name; when he gives it, change only the text in `kit.js` and re-render.
 - **Length:** minimum 60 s; 62-65 s is right. Stop when the idea is finished.
 - **Never lazy.** Retention falls in the first 5-10 s: action and words from frame 0, a new picture about every 2-3 s,
   every line carries meaning, exact and punchy sentences, no filler. The last line must hit.
