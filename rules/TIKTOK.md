@@ -52,7 +52,8 @@ studied, so this shows what they share, not what made other videos fail.
   A phrase is matched at its FIRST place in the script: use enough words to be unique.
 - `sheet.sh <name> <dir>` = contact sheet of every scene: always look at it. `render.js <name> out.mp4`, then
   `audio.py <name> in.mp4 out.mp4` (music + effects + voice, about -14 LUFS).
-- Voice: Kokoro `af_heart`, open source and free. Model files (kokoro-v1.0.onnx, voices-v1.0.bin) come from the GitHub
+- Voice: the woman's voice, Kokoro `af_heart` (the owner chose it over the male one, Dec 2026; keep it in every
+  video). Open source and free. Model files (kokoro-v1.0.onnx, voices-v1.0.bin) come from the GitHub
   release `model-files-v1.0` of thewh1teagle/kokoro-onnx into /root/kokoro as kokoro.onnx and voices.bin;
   `pip install kokoro-onnx pocketsphinx`. The ElevenLabsOfficial API answers only on its paid plans (it was Free then).
 - Fonts in `studio/tiktok/fonts`: Outfit, Caveat Brush (SIL Open Font License).
