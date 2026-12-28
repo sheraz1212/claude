@@ -1,7 +1,16 @@
 # TikTok rules
 
-STATUS: reference breakdown done, first 3 videos made for his review (Dec 2026). Do not fill gaps with YouTube rules;
-ask him.
+STATUS (28 Dec 2026): format APPROVED. He watched the first 3 videos and called them great fun, narration good.
+**Waiting for:** the final channel name. He checks on TikTok which one is free and then tells us. Do NOT put any name on
+the videos or re-render before that. Do not fill gaps with YouTube rules; ask him.
+
+## A new video, step by step
+1. Pick a topic in the format below that is not under "Videos made" (he lets us choose, unless he names one).
+2. Script: 160-175 words, 14 lines. Then voice, scenes, contact sheet (look at every scene), render, audio.
+3. Check: 60-65 s, 1080x1920, no ffmpeg errors, text never covered, nobody cut at the edges, scenes in the right order.
+4. Send the mp4 in the chat. Keep mp4s out of git. Say what was not checked by ear.
+5. He reviews and says what to change. Write each new decision here, commit, push.
+
 
 ## Decided by the owner
 - We now make videos for TikTok. Every video is LONGER than 1 minute.
@@ -31,7 +40,8 @@ studied, so this shows what they share, not what made other videos fail.
 - **Text:** 1-3 words at a time just above the picture, white, lower case, rounded sans, the spoken word in the video's
   colour. Rarely a big hand-lettered key term ("EMOTIONAL HYPERSENSITIVITY").
 - **Sound (measured, not heard):** voice in front, continuous quiet bed roughly 12-15 dB under it. Most are -13 to
-  -14 LUFS. Mood of the music, voice character and sound effects: NOT known, ask the owner.
+  -14 LUFS. The narrator there is a MAN
+  (the owner says so); ours stays a woman, see Voice. Mood of the music and sound effects: not known.
 - **Ending:** last comforting line, figures fade to black. The first frame is also nearly black, so it loops softly.
 
 ## Our TikTok format (owner's orders, Dec 2026)
@@ -43,6 +53,12 @@ studied, so this shows what they share, not what made other videos fail.
 - **Length:** minimum 60 s; 62-65 s is right. Stop when the idea is finished.
 - **Never lazy.** Retention falls in the first 5-10 s: action and words from frame 0, a new picture about every 2-3 s,
   every line carries meaning, exact and punchy sentences, no filler. The last line must hit.
+- **Look:** black, one bright colour per video, a different one each time; bright people in front, dim giant or symbol
+  behind; 1-3 words at a time with the spoken word coloured; about 25 or more scenes per video.
+- **Script:** first line = the hook question ("Why do some people ..."), first action in the first second, then habit ->
+  not weakness -> brain -> where it comes from -> daily life -> a last line that hits. One real fact or term helps
+  (fawning, a 1960s experiment, spotlight effect).
+- **Sound:** woman's voice in front, own soft minor-key music about 13 dB under it, small effects on the action.
 - Topics: everyday feelings people do not understand about themselves. He lets us choose; he reviews, then changes.
 - Our own drawings, scripts, scenes and music. Check every psychology claim. Say "often / can / some people"; never
   diagnose the viewer or call a normal habit an illness for a stronger hook.
@@ -54,13 +70,13 @@ studied, so this shows what they share, not what made other videos fail.
   A phrase is matched at its FIRST place in the script: use enough words to be unique.
 - `sheet.sh <name> <dir>` = contact sheet of every scene: always look at it. `render.js <name> out.mp4`, then
   `audio.py <name> in.mp4 out.mp4` (music + effects + voice, about -14 LUFS).
-- Voice: the woman's voice, Kokoro `af_heart` (the owner chose it over the male one, Dec 2026; keep it in every
-  video). Open source and free. Model files (kokoro-v1.0.onnx, voices-v1.0.bin) come from the GitHub
+- **Voice:** the woman's voice, Kokoro `af_heart` (the owner chose it over the male one, Dec 2026; keep it in every
+  video; speed about 0.85-0.88 gave 62-63 s). Open source and free. Model files (kokoro-v1.0.onnx, voices-v1.0.bin) come from the GitHub
   release `model-files-v1.0` of thewh1teagle/kokoro-onnx into /root/kokoro as kokoro.onnx and voices.bin;
   `pip install kokoro-onnx pocketsphinx`. The ElevenLabsOfficial API answers only on its paid plans (it was Free then).
 - Fonts in `studio/tiktok/fonts`: Outfit, Caveat Brush (SIL Open Font License).
 
-## Videos made (he liked all three; the channel name on them is still to change)
+## Videos made (he liked all three; "Notyet Films" on them changes to the new name, about 62-63 s each)
 - `sorry` (amber) why some people say sorry when you bump into them
 - `laugh` (cyan) why some people laugh at the worst moment
 - `night` (coral) why the brain replays embarrassing moments at bedtime

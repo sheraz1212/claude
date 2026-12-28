@@ -1,5 +1,8 @@
 # Engine - how videos are built (shared by TikTok and YouTube)
 
+TikTok videos have their own newer engine in `studio/tiktok/`; how to use it is in `rules/TIKTOK.md`. The steps below are
+for the older doodle engine (YouTube).
+
 Technical only. What a video should look, sound and feel like is in the platform's own rule file.
 
 ## Setup
