@@ -58,7 +58,7 @@ studied, so this shows what they share, not what made other videos fail.
   `pip install kokoro-onnx pocketsphinx`. The ElevenLabsOfficial API answers only on its paid plans (it was Free then).
 - Fonts in `studio/tiktok/fonts`: Outfit, Caveat Brush (SIL Open Font License).
 
-## Videos made (waiting for his review)
+## Videos made (he liked all three; the channel name on them is still to change)
 - `sorry` (amber) why some people say sorry when you bump into them
 - `laugh` (cyan) why some people laugh at the worst moment
 - `night` (coral) why the brain replays embarrassing moments at bedtime
