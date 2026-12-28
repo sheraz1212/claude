@@ -4,7 +4,7 @@ This file explains the whole pipeline so another AI (or person) can make the sam
 video from this project. Everything is made from code. No AI image tool, no AI video tool,
 no stock footage, no stock music.
 
-Read `CLAUDE.md` first: it holds the channel's rules (story shape, text styles, look, sound).
+Read `CLAUDE.md` first: it says which platform's rule file to open (`rules/TIKTOK.md` or `rules/YOUTUBE.md`).
 This file only explains HOW the rules are turned into a video.
 
 ## 1. Tools
@@ -33,7 +33,7 @@ pip install mido numpy scipy pillow
 
 | Path | What it is |
 |---|---|
-| `CLAUDE.md` | The channel rules |
+| `CLAUDE.md`, `rules/` | Which rules to read; the rules per platform + `ENGINE.md` |
 | `references/hero.png` | The owner's hero design. The rig is measured from this image |
 | `src/index.html` | Loads the fonts, the shared kit, the story's `base.js`, then one clip |
 | `src/common/lib.js` | The shared kit: maths, camera, the character rig, captions, head text, the demon, counter, film look, clip runner |
@@ -48,7 +48,7 @@ pip install mido numpy scipy pillow
 
 ## 3. The steps for one video
 
-1. **Idea.** Ten ideas in the format in `CLAUDE.md`; the owner picks one.
+1. **Idea.** Ten ideas in the format in the platform's rule file; the owner picks one.
 2. **Outline.** Six clips of about 32 s (190 s total). For every shot: framing and why,
    caption, head text, counter, sound, music. Check it against CLARITY FIRST and VARIETY.
 3. **World.** Write `src/<story>/base.js`: one function per place (for example `alley(g, t, o)`),

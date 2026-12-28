@@ -2,7 +2,7 @@ NOTYET FILMS - STUDIO BACKUP (code + fonts + sound library; no videos, no music 
 
 HOW TO USE IN A NEW CLAUDE SESSION
 EASIEST (Dec 2026): give the new Claude access to the GitHub repo sheraz1212/claude - everything
-below is already in it. Say: "clone it into /home/user/claude and read CLAUDE.md (START HERE first)".
+below is already in it. Say: "clone it into /home/user/claude and read CLAUDE.md".
 The 3 zips below are only a fallback.
 
 The backup is 3 zips (each under 30 MB): notyet-backup-1-code.zip, notyet-backup-2-sounds.zip,
@@ -21,7 +21,8 @@ notyet-backup-3-sounds.zip.
 6. outro-VIDEO-SFX.mp4 + outro-MUSIC.m4a (channel outro) are included at the top level.
 
 WHAT IS INSIDE
-- CLAUDE.md                     all channel rules + section 0 (everything learned)
+- CLAUDE.md                     short start page: which rule file to read
+- rules/                        TIKTOK.md, YOUTUBE.md (all older channel rules), ENGINE.md (shared)
 - studio/src/common/lib.js      the hero rig, demon, captions, camera, film look
 - studio/src/<story>/           every film (base.js + clipN.js); latest = after-her/ (colour theme)
 - studio/src/<story>-shorts/    the Shorts re-edits
