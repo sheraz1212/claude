@@ -136,5 +136,5 @@ function words(){if(!CH)chunks();for(let i=0;i<CH.length;i++){const c=CH[i],a=i?
 function draw(t){T=t;G.setTransform(1,0,0,1,0,0);G.globalAlpha=1;G.fillStyle=BK;G.fillRect(0,0,WW,HH);layer(LB,VID.back,true);layer(LF,VID.front,false);
  g=G;for(const[a,b,f]of VID.top)if(T>=a-.05&&T<b+.2){G.save();G.translate(CX,FY);G.scale(FS,FS);G.translate(-CX,-FY);G.globalAlpha=Math.min(1,cl((b+.2-T)/.2));f(T-a);G.restore()}
  const q=G.createLinearGradient(0,0,WW,0);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.18,'rgba(255,255,255,.55)');q.addColorStop(.5,'#fff');q.addColorStop(.82,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');G.fillStyle=q;G.fillRect(0,FY,WW,4);
- G.font='600 30px Outfit';G.textAlign='left';G.fillStyle='rgba(255,255,255,.6)';G.fillText('Notyet Films',62,FY+38);words();
+ G.font='600 30px Outfit';G.textAlign='left';G.fillStyle='rgba(255,255,255,.6)';G.fillText('Inner Static',62,FY+38);words();
  const o=cl((DUR-T)/.45);if(o<1){G.fillStyle=`rgba(0,0,0,${1-o})`;G.fillRect(0,0,WW,FY-1);G.fillRect(0,0,WW,HH)}}
