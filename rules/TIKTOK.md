@@ -16,17 +16,15 @@ Do not fill gaps with YouTube rules; ask him.
 5. He reviews and says what to change. Write each new decision here, commit, push.
 
 
-## Safe for all ages (owner's order, 29 Dec 2026: TikTok put an under-18 restriction on `sorry`)
-The reason TikTok gave is not known yet, and "Everyone" was set, so what follows is caution, not proof. The aim is a video that really is fine
-for teenagers, not hiding heavy content behind code words or altered spelling.
-- Script, title, tags: avoid trauma, abuse, death, funeral, suicide, self-harm, shocks, violence, eating disorders, diagnoses.
-  Prefer everyday words: stress, awkward, habit, busy mind, "learned early".
-- Pictures: no adult screaming at or towering over a child, no hitting, fights, graves, weapons, injuries or restraints. Use a
-  cloud, a closed door, a crowd, a heavy bag, a battery instead.
-- Topics: light daily habits first (phone, sleep, awkward moments, laughing, music, overthinking, being late).
-- Keep it strong: the hook comes from surprise and "that is me", not from shock. End on something kind.
-- Before scenes are built, read the script once only for this list. `laugh` (funeral, fight, shocks) and `night` (death, grave)
-  were made before this rule: offer softer versions before they are posted.
+## Depth and age restriction (owner's decision, 29 Dec 2026)
+- **Keep the full depth.** Childhood, trauma, fear, loss, fights, yelling parents: these give the video its life. Do not
+  soften stories into tips.
+- Why: TikTok put an under-18 restriction on `sorry` (yelling adult, "fawning"). He appealed and it was APPROVED: "available
+  to all audiences". The reference channel's top videos also had trauma, depression, a grave and yelling parents.
+- That approval covers one video, so another can still be flagged. Then: do not delete or re-upload, appeal in the app and
+  say truthfully what it is (educational cartoon, simple figures, kind message).
+- Still never: gore, showing or explaining self-harm or suicide methods. Hook, caption and hashtags stay free of the heaviest
+  words (death, abuse, suicide); the reference videos did not use those words on screen either.
 
 ## Decided by the owner
 - We now make videos for TikTok. Every video is LONGER than 1 minute.
