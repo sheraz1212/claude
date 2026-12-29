@@ -94,3 +94,10 @@ studied, so this shows what they share, not what made other videos fail.
 - `sorry` (amber) why some people say sorry when you bump into them
 - `laugh` (cyan) why some people laugh at the worst moment
 - `night` (coral) why the brain replays embarrassing moments at bedtime
+
+## Videos made
+`sorry`, `laugh`, `night` (Dec 28), then `plate` (displaced anger, green), `push` (pushing love away, pink), `good` (scared when
+life is good, violet). Do not repeat these topics.
+- Check one frame per second of the finished video, not only the scene sheet: that is where empty scenes, things over the words
+  and people under the floor show up.
+- A background stays until the next `B(...)`: add `B('phrase', null)` where it has to go, and `B(0, null)` when scene 1 has none.
