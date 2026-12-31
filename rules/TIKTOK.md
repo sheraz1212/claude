@@ -97,7 +97,10 @@ studied, so this shows what they share, not what made other videos fail.
 
 ## Videos made
 `sorry`, `laugh`, `night` (Dec 28), then `plate` (displaced anger, green), `push` (pushing love away, pink), `good` (scared when
-life is good, violet). Do not repeat these topics.
+life is good, violet), then Dec 31: `ex` (missing the one who hurt you, yellow), `rest` (guilt when resting, blue), `strong` (never
+asks for help, orange), `cancel` (relief when plans are cancelled, lime). Do not repeat these topics.
 - Check one frame per second of the finished video, not only the scene sheet: that is where empty scenes, things over the words
   and people under the floor show up.
 - A background stays until the next `B(...)`: add `B('phrase', null)` where it has to go, and `B(0, null)` when scene 1 has none.
+- A scene is drawn a little before its phrase starts (cross-fade), so `T-at(...)` can be negative: use `Math.max(0, ...)` for indexes.
+- He also has a Facebook page named Inner Static (Dec 2026).

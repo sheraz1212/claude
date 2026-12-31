@@ -155,3 +155,17 @@ function wallI(x,y,cols,rows,bw,bh,k=1,hole=null){const ga=g.globalAlpha,n=cols*
 function bootI(x,y,s,rot=0){pth('M-46 -150 L30 -150 L34 -58 C70 -52 112 -40 116 -8 L116 4 L-52 4 L-52 -40Z',x,y,s,{fill:ACC,out:6,rot});g.save();g.translate(x,y);g.rotate(rad(rot));g.scale(s,s);ln([[-52,14],[116,14]],16,ACC,4);for(let i=0;i<3;i++)ln([[-4,-122+i*28],[28,-122+i*28]],6,BK,0);g.restore()}
 function sunI(x,y,r,k=1){dot(x,y,r);rays(x,y,r*1.32,r*1.75,10,k,T*16,T*16+360,r*.14)}
 function brokenHeart(x,y,s,off=20){for(const q of[-1,1]){g.save();g.translate(x+q*off,y);g.rotate(rad(q*off*.25));g.scale(s,s);g.beginPath();const z=[[0,-60],[-9,-22],[9,-4],[-8,14],[0,50]];z.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineTo(q*90,50);g.lineTo(q*90,-60);g.closePath();g.clip();pth(HEART,0,0,1,{fill:ACC});g.restore()}}
+
+// ---------- props added with ex / rest / strong / cancel ----------
+// pigeon standing at (x,y); k 0..1 = pecking forward
+function pigeon(x,y,s,k=0,dir=1){g.save();g.translate(x,y);g.scale(s*dir,s);for(const q of[-8,14])ln([[q,-40],[q+3,-2],[q+18,-2]],6,ACC,3);pth('M-120 -66 L-60 -104 C-30 -138 30 -140 50 -96 C58 -56 20 -34 -16 -38 C-50 -42 -80 -56 -120 -66Z',0,0,1,{fill:ACC,out:5});pth('M-54 -84 C-30 -108 0 -104 14 -84 C-4 -62 -32 -62 -54 -84Z',0,0,1,{line:BK,w:5});
+ const hx=lp(58,98,k),hy=lp(-168,-86,k);ln([[34,-104],[hx-4,hy+6]],34,ACC,4);dot(hx,hy,25,ACC,4);pth('M0 -9 L34 4 L0 12Z',hx+20,hy,1,{fill:ACC,out:3,rot:k*24});dot(hx+7,hy-5,5,BK);g.restore()}
+// wall panel with a food button and a tray, left edge x
+function feeder(x,y,on=0){box(x,y-330,150,326,14);frame(x+22,y-306,106,70,8,5,BK,ACC);txt('FOOD',x+75,y-270,42,{c:BK});dot(x+34,y-158,33,BK);dot(x+34-(on?0:5),y-158,24);box(x-34,y-40,60,14,5)}
+function couch(x,y,w){box(x-w/2+26,y-262,w-52,170,34);box(x-w/2+20,y-134,w-40,98,16);for(const q of[-1,1]){box(x+q*(w/2-24)-32,y-190,64,160,26);box(x+q*(w/2-44)-9,y-30,18,28,4)}}
+function batt(x,y,w,h,lv,rot=0){g.save();g.translate(x,y);g.rotate(rad(rot));box(-w*.16,-h/2-22,w*.32,24,6);frame(-w/2,-h/2,w,h,18,11);const H=(h-40)*cl(lv);if(H>3)box(-w/2+20,h/2-20-H,w-40,H,8,ACC,0);g.restore()}
+function pot(x,y,s=1){box(x-58*s,y-66*s,116*s,64*s,14*s);box(x-68*s,y-80*s,136*s,16*s,7*s);dot(x,y-88*s,9*s,ACC,4);for(let i=0;i<3;i++)ln(Array.from({length:7},(_,j)=>[x+(i-1)*34*s+Math.sin(j*1.1+T*5+i)*7*s,y-(108+j*9)*s]),6*s,ACC,0)}
+function sheetI(x,y,w,h,n=4){box(x,y,w,h,8);for(let i=0;i<n;i++)ln([[x+w*.16,y+h*(i+1)/(n+1)],[x+w*(i%2?.7:.84),y+h*(i+1)/(n+1)]],6,BK,0)}
+function wrench(x,y,s,rot=0){pth('M-12 90 L-12 -30 C-46 -44 -46 -92 -18 -104 L-18 -66 L18 -66 L18 -104 C46 -92 46 -44 12 -30 L12 90 C12 106 -12 106 -12 90Z',x,y,s,{fill:ACC,out:5,rot})}
+function bag(m,s=1){box(m[0]-34*s,m[1]+8,68*s,62*s,8);ln([[m[0]-15*s,m[1]+8],[m[0],m[1]-8],[m[0]+15*s,m[1]+8]],5,ACC,0)}
+function roofI(x,y,s=1){pth('M-300 0 L0 -140 L300 0 L300 34 L-300 34Z',x,y,s,{fill:ACC,out:6})}

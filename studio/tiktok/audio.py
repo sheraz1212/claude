@@ -15,6 +15,10 @@ M = {"sorry": dict(bpm=88, ch=["Dm", "Bb", "F", "C"], end=["Bb", "C", "F"], lead
      "plate": dict(bpm=104, ch=["Am", "F", "Dm", "E"], end=["F", "G", "C"], lead=11, arp=45, mel=[0, 4, 7, 5, 4, 0, 2, 0]),
      "push": dict(bpm=84, ch=["Cm", "Ab", "Eb", "Bb"], end=["Ab", "Bb", "Eb"], lead=0, arp=0, mel=[7, 5, 4, 0, 2, 4, 2, 0]),
      "good": dict(bpm=92, ch=["Bm", "G", "D", "A"], end=["G", "A", "D"], lead=8, arp=45, mel=[0, 2, 4, 7, 9, 7, 4, 2]),
+     "ex": dict(bpm=86, ch=["Gm", "Dm", "Eb", "Bb"], end=["Eb", "F", "Bb"], lead=0, arp=0, mel=[7, 5, 4, 2, 0, 2, 4, 5]),
+     "rest": dict(bpm=82, ch=["Am", "Em", "F", "C"], end=["F", "G", "C"], lead=8, arp=45, mel=[4, 2, 0, -3, 0, 4, 7, 4]),
+     "strong": dict(bpm=90, ch=["Dm", "F", "Gm", "A"], end=["Bb", "C", "F"], lead=0, arp=0, mel=[0, 2, 4, 7, 4, 2, 0, -5]),
+     "cancel": dict(bpm=108, ch=["Em", "G", "D", "C"], end=["C", "D", "G"], lead=11, arp=45, mel=[0, 4, 7, 9, 7, 4, 2, 4]),
      "night": dict(bpm=80, ch=["Em", "C", "Am", "B"], end=["C", "D", "G"], lead=8, arp=0, mel=[7, 3, 0, 3, 7, 8, 7, 3])}[name]
 RT = {"C": 48, "D": 50, "Eb": 51, "E": 52, "F": 53, "G": 55, "Ab": 56, "A": 57, "Bb": 58, "B": 59}
 b = 60 / M["bpm"]; bar = 4 * b; n = int(np.ceil(DUR / bar)); seq = [M["ch"][i % 4] for i in range(n)]
@@ -22,7 +26,7 @@ k = len(M["end"]); seq[-k - 1:-1] = M["end"]; seq[-1] = M["end"][-1]
 ev = []
 def nt(ch, t, d, p, v): ev.extend([(t, mido.Message("note_on", channel=ch, note=int(p), velocity=int(v))), (t + d - .02, mido.Message("note_off", channel=ch, note=int(p)))])
 def cc(ch, c, v, t=0): ev.append((t, mido.Message("control_change", channel=ch, control=c, value=int(v))))
-for ch, pr, rev, vol in ((0, 89, 100, 84), (1, M["arp"], 90, 92), (2, M["lead"], 115, 88), (3, 38 if name in ("laugh", "plate") else 32, 30, 84), (4, 48, 100, 62)):
+for ch, pr, rev, vol in ((0, 89, 100, 84), (1, M["arp"], 90, 92), (2, M["lead"], 115, 88), (3, 38 if name in ("laugh", "plate", "cancel") else 32, 30, 84), (4, 48, 100, 62)):
     ev.append((0, mido.Message("program_change", channel=ch, program=pr))); cc(ch, 91, rev); cc(ch, 7, vol)
 cc(9, 7, 74); cc(9, 91, 40)
 for i, c in enumerate(seq):
