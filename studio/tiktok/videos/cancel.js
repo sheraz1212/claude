@@ -4,7 +4,7 @@ const H=(x,h,p,o={})=>man(x,FY,h,p,o),W=(x,h,p,o={})=>man(x,FY,h,p,{girl:1,...o}
 const conf=(k)=>{for(let i=0;i<24;i++){const z=((T*.6+i*.137)%1);g.save();g.translate(110+(i*.618%1)*820,FY-690+z*600);g.rotate(T*3+i);A(k*Math.sin(z*3.14),()=>{g.fillStyle=ACC;g.fillRect(-11,-6,22,12)});g.restore()}};
 const dance=(f=1.5)=>({...ST,l:S(f,9),hd:S(f,10),a:[-120+S(f,40),-160+S(f,30)],b:[120+S(f,40),160+S(f,30)],t:[-14+S(f,14),-4],u:[14+S(f,14),4]});
 // 1 cancelled!
-F(0,()=>{const c=.75,k=E(c,.2);if(k>.3)conf(1);const m=H(CX,430,k>.5?dance(1.6):PO.stand,{face:k>.5?'laugh':'flat',dy:k>.5?-Math.abs(S(1.6,34)):0});bubble(CX,FY-545,T>at('plans get')?'plan: CANCELLED':'party tonight 8pm',1,{size:66,fill:T>at('plans get')?1:0})});
+F(0,()=>{const c=.75,k=E(c,.2);if(k>.3)conf(1);const m=H(CX,430,k>.5?dance(1.6):PO.stand,{face:k>.5?'laugh':'flat',dy:k>.5?-Math.abs(S(1.6,34)):0});bubble(CX,FY-545,T>c?'plan: CANCELLED':'party tonight 8pm',T>c?.6+.4*POP(c,.25):1,{size:66,fill:T>c?1:0})});
 B(0,null);
 X(.75,'party-pop',.9);X('plans get','win-chime',.7);
 // 2 Monday, Friday
